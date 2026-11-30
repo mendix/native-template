@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- Firebase packages (`@react-native-firebase/*`) now resolve to an empty module when they are not installed, so widgets can use Firebase as an optional dependency. This lets apps that only use local notifications build without Firebase.
+
 ## [21.0.1] - 2026-11-17
 
 - We fixed an issue on Android 15 and above where the last word of some single-line texts, such as a button caption, could be cut off.
