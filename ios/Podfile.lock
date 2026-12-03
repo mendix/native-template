@@ -34,6 +34,7 @@ PODS:
     - libwebp/sharpyuv
   - MendixNative (1.0.0):
     - hermes-engine
+    - IQKeyboardManager
     - RCTRequired
     - RCTTypeSafety
     - React-bridging
@@ -2961,7 +2962,7 @@ SPEC CHECKSUMS:
   libavif: 84bbb62fb232c3018d6f1bab79beea87e35de7b7
   libdav1d: 23581a4d8ec811ff171ed5e2e05cd27bad64c39f
   libwebp: 02b23773aedb6ff1fd38cec7a77b81414c6842a8
-  MendixNative: 4a8f3e639bece4638453bd0c6fcd080e95ff383c
+  MendixNative: 6b103727cfa072921faa9e54f699bc038e6a3ff4
   op-sqlite: 35c49f420ecc7c3890ce85f00b97cd80e51ca043
   OpenSSL-Universal: 6082b0bf950e5636fe0d78def171184e2b3899c2
   RCT-Folly: 82921e585c0400eda46fac1068297aa9dfb035e4
@@ -3071,6 +3072,6 @@ SPEC CHECKSUMS:
   SSZipArchive: 8a6ee5677c8e304bebc109e39cf0da91ccef22ea
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
-PODFILE CHECKSUM: 99239d0d53f862c6f1d56042467dd91e43e039ca
+PODFILE CHECKSUM: e8c173a0d1c25bbf446e6af742ad8a7ec4a142d6
 
 COCOAPODS: 1.16.2
