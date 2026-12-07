@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- We removed the Android build patch and the iOS header search paths for react-native-geocoder, since the Geocode and Reverse geocode actions of Nanoflow Commons and the Maps widget now use react-native-nitro-geolocation.
+
 ## [21.0.1] - 2026-11-17
 
 - We fixed an issue on Android 15 and above where the last word of some single-line texts, such as a button caption, could be cut off.
