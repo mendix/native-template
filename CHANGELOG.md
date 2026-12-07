@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- We removed the Android build patch and the iOS header search paths for react-native-geocoder, since the Geocode and Reverse geocode actions of Nanoflow Commons and the Maps widget now use react-native-nitro-geolocation.
+
 ## [19.1.9] - 2026-11-23
 
 - We excluded react-native-vision-camera-barcode-scanner from iOS. The Barcode Scanner widget only uses it on Android; on iOS it uses Apple's built-in scanner from react-native-vision-camera.
