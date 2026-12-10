@@ -1,5 +1,53 @@
 [
     {
+        "id": 475385431,
+        "tag_name": "v17.4.3",
+        "name": "Release 17.4.3",
+        "draft": false,
+        "prerelease": false,
+        "body": "- We fixed an issue on iOS where a deep link that cold started the app was not delivered to React Native, causing `Linking.getInitialURL()` to return `null`.",
+        "created_at": "2026-12-09T15:16:50Z",
+        "published_at": "2026-12-09T15:20:16Z",
+        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v17.4.3",
+        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v17.4.3"
+    },
+    {
+        "id": 455429376,
+        "tag_name": "v19.1.9",
+        "name": "Release 19.1.9",
+        "draft": false,
+        "prerelease": false,
+        "body": "* We excluded react-native-vision-camera-barcode-scanner from iOS. The Barcode Scanner widget only uses it on Android; on iOS it uses Apple's built-in scanner from react-native-vision-camera.\r\n* This version of Native Template is required for the Barcode Scanner widget version 4.6.0 or above (Native Mobile Resources version 12.7.0 or above).\r\n* We updated react-native-video from v6.19.2 to v6.19.3.\r\n* We removed the unused react-native-track-player library and its patch.\r\n* We pinned the Hermes compiler (`hermes-compiler`) to 0.15.1 so it matches the Hermes V0 engine. Previously the Android build compiled the Developer App bundle with the Hermes V1 compiler, causing \"Wrong bytecode version. Expected 96 but got 98\" on launch.",
+        "created_at": "2026-11-23T12:57:04Z",
+        "published_at": "2026-11-23T13:01:05Z",
+        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v19.1.9",
+        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v19.1.9"
+    },
+    {
+        "id": 448551783,
+        "tag_name": "v21.0.1",
+        "name": "Release 21.0.1",
+        "draft": false,
+        "prerelease": false,
+        "body": "* We fixed an issue on Android 15 and above where the last word of some single-line texts, such as a button caption, could be cut off.",
+        "created_at": "2026-11-17T11:43:05Z",
+        "published_at": "2026-11-17T11:44:37Z",
+        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v21.0.1",
+        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v21.0.1"
+    },
+    {
+        "id": 442827074,
+        "tag_name": "v21.0.0",
+        "name": "Release 21.0.0",
+        "draft": false,
+        "prerelease": false,
+        "body": "* Upgraded react-native to v0.88.",
+        "created_at": "2026-11-12T11:03:33Z",
+        "published_at": "2026-11-12T11:04:50Z",
+        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v21.0.0",
+        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v21.0.0"
+    },
+    {
         "id": 426646367,
         "tag_name": "v20.0.2",
         "name": "Release 20.0.2",
@@ -1150,53 +1198,5 @@
         "published_at": "2024-10-02T11:19:28Z",
         "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v9.0.3",
         "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v9.0.3"
-    },
-    {
-        "id": 177752469,
-        "tag_name": "v7.0.19",
-        "name": "Release 7.0.19",
-        "draft": false,
-        "prerelease": false,
-        "body": "- We have updated react-native-permissions to version 3.6.1\r\n",
-        "created_at": "2024-10-01T08:57:00Z",
-        "published_at": "2024-10-01T08:59:23Z",
-        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v7.0.19",
-        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v7.0.19"
-    },
-    {
-        "id": 173247867,
-        "tag_name": "v9.0.1",
-        "name": "Release 9.0.1",
-        "draft": false,
-        "prerelease": false,
-        "body": "* We have fixed OTA updates compatibility issues on iOS 18.",
-        "created_at": "2024-09-03T15:23:16Z",
-        "published_at": "2024-09-03T15:23:42Z",
-        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v9.0.1",
-        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v9.0.1"
-    },
-    {
-        "id": 173246808,
-        "tag_name": "v8.2.7",
-        "name": "Release 8.2.7",
-        "draft": false,
-        "prerelease": false,
-        "body": "* We have fixed OTA updates compatibility issues on iOS 18.",
-        "created_at": "2024-09-03T15:19:03Z",
-        "published_at": "2024-09-03T15:20:45Z",
-        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v8.2.7",
-        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v8.2.7"
-    },
-    {
-        "id": 173248815,
-        "tag_name": "v8.0.15",
-        "name": "Release 8.0.15",
-        "draft": false,
-        "prerelease": false,
-        "body": "* We have fixed OTA updates compatibility issues on iOS 18.",
-        "created_at": "2024-09-03T15:27:54Z",
-        "published_at": "2024-09-03T15:28:43Z",
-        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v8.0.15",
-        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v8.0.15"
     }
 ]
