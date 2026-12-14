@@ -79,3 +79,8 @@ android/mendixnative-release/\.settings/org\.eclipse\.buildship\.core\.prefs
 
 android/**/.cxx/
 android/.kotlin/
+
+# Claude Code personal files
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/worktrees/
