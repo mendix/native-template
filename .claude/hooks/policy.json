@@ -1,0 +1,35 @@
+{
+    "schemaVersion": 1,
+    "defaultBranch": "master",
+    "protectedBranches": ["master", "main", "release/**"],
+    "commands": [],
+    "bypassMarkers": [],
+    "secretScan": {
+        "skipPaths": []
+    },
+    "conventions": {
+        "commit": "conventional",
+        "changelog": [
+            {
+                "paths": "android/**",
+                "file": "CHANGELOG.md"
+            },
+            {
+                "paths": "ios/**",
+                "file": "CHANGELOG.md"
+            },
+            {
+                "paths": "patches/**",
+                "file": "CHANGELOG.md"
+            },
+            {
+                "paths": "package.json",
+                "file": "CHANGELOG.md"
+            },
+            {
+                "paths": "mendix_version.json",
+                "file": "CHANGELOG.md"
+            }
+        ]
+    }
+}
