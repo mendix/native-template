@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- We added `AGENTS.md`, guidance for AI coding assistants working on your app. Native Mobile Builder replaces this file on every template upgrade. If your app already has its own `AGENTS.md`, move your instructions to `CLAUDE.md` before upgrading.
+
 ## [19.1.9] - 2026-11-23
 
 - We excluded react-native-vision-camera-barcode-scanner from iOS. The Barcode Scanner widget only uses it on Android; on iOS it uses Apple's built-in scanner from react-native-vision-camera.

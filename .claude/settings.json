@@ -1,0 +1,141 @@
+{
+    "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "permissions": {
+        "deny": [
+            "Read(**/.env)",
+            "Read(**/.env.*)",
+            "Read(**/*.keystore)",
+            "Read(**/*.jks)",
+            "Read(**/*.p12)",
+            "Read(**/*.p8)",
+            "Read(**/*.mobileprovision)",
+            "Read(**/google-services.json)",
+            "Read(**/GoogleService-Info.plist)",
+            "Edit(/.claude/hooks/**)",
+            "Edit(/.claude/settings.json)",
+            "Edit(/.claude/settings.local.json)",
+            "Edit(/.git/**)",
+            "Edit(**/package-lock.json)",
+            "Edit(**/pnpm-lock.yaml)",
+            "Edit(**/Podfile.lock)",
+            "Edit(**/Gemfile.lock)",
+            "Edit(**/Pods/**)",
+            "Edit(**/build/**)",
+            "Edit(**/dist/**)",
+            "Edit(**/.gradle/**)",
+            "Bash(npm publish)",
+            "Bash(npm publish *)",
+            "PowerShell(npm publish)",
+            "PowerShell(npm publish *)",
+            "Bash(pnpm publish)",
+            "Bash(pnpm publish *)",
+            "PowerShell(pnpm publish)",
+            "PowerShell(pnpm publish *)",
+            "Bash(yarn npm publish)",
+            "Bash(yarn npm publish *)",
+            "PowerShell(yarn npm publish)",
+            "PowerShell(yarn npm publish *)",
+            "Bash(npx release-it)",
+            "Bash(npx release-it *)",
+            "PowerShell(npx release-it)",
+            "PowerShell(npx release-it *)",
+            "Bash(release-it)",
+            "Bash(release-it *)",
+            "PowerShell(release-it)",
+            "PowerShell(release-it *)",
+            "Bash(gh release)",
+            "Bash(gh release *)",
+            "PowerShell(gh release)",
+            "PowerShell(gh release *)",
+            "Bash(gh workflow run)",
+            "Bash(gh workflow run *)",
+            "PowerShell(gh workflow run)",
+            "PowerShell(gh workflow run *)",
+            "Bash(git push --mirror)",
+            "Bash(git push --mirror *)",
+            "PowerShell(git push --mirror)",
+            "PowerShell(git push --mirror *)",
+            "Bash(git push --tags)",
+            "Bash(git push --tags *)",
+            "PowerShell(git push --tags)",
+            "PowerShell(git push --tags *)"
+        ],
+        "ask": [
+            "Bash(git push)",
+            "Bash(git push *)",
+            "PowerShell(git push)",
+            "PowerShell(git push *)",
+            "Bash(git reset --hard)",
+            "Bash(git reset --hard *)",
+            "PowerShell(git reset --hard)",
+            "PowerShell(git reset --hard *)",
+            "Bash(git clean)",
+            "Bash(git clean *)",
+            "PowerShell(git clean)",
+            "PowerShell(git clean *)",
+            "Bash(git rebase)",
+            "Bash(git rebase *)",
+            "PowerShell(git rebase)",
+            "PowerShell(git rebase *)",
+            "Bash(git stash drop)",
+            "Bash(git stash drop *)",
+            "PowerShell(git stash drop)",
+            "PowerShell(git stash drop *)",
+            "Bash(git branch -D)",
+            "Bash(git branch -D *)",
+            "PowerShell(git branch -D)",
+            "PowerShell(git branch -D *)",
+            "Bash(gh pr create)",
+            "Bash(gh pr create *)",
+            "PowerShell(gh pr create)",
+            "PowerShell(gh pr create *)",
+            "Bash(git stash clear)",
+            "PowerShell(git stash clear)",
+            "Edit(/.husky/**)",
+            "Edit(/.github/**)",
+            "Edit(/AGENTS.md)",
+            "Edit(/CLAUDE.md)",
+            "Edit(/.claude/rules/**)",
+            "Edit(**/node_modules/**)",
+            "Edit(/patches/**)",
+            "Edit(/CONTRIBUTING.md)",
+            "Edit(/.gitattributes)",
+            "Edit(/.gitignore)",
+            "Edit(/intermediary-patches/**)",
+            "Edit(/mendix_version.json)",
+            "Edit(/docs/version-compatibility/**)",
+            "Edit(/.mx/**)"
+        ],
+        "allow": [
+            "Bash(node --test .claude/hooks/test/guard.test.mjs)",
+            "PowerShell(node --test .claude/hooks/test/guard.test.mjs)"
+        ]
+    },
+    "hooks": {
+        "PreToolUse": [
+            {
+                "matcher": "Bash|PowerShell",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node",
+                        "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.mjs", "tool"],
+                        "timeout": 15
+                    }
+                ]
+            }
+        ],
+        "UserPromptSubmit": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node",
+                        "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.mjs", "prompt"],
+                        "timeout": 5
+                    }
+                ]
+            }
+        ]
+    }
+}
