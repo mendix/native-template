@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [21.0.2] - 2026-12-14
+
 - We fixed an issue where the Android release build failed in `:react-native-geocoder:checkReleaseAarMetadata` for apps using the Maps widget or the Geocode and Reverse geocode actions. The react-native-geocoder patch now uses the compile and target SDK versions of the template.
 
 ## [21.0.1] - 2026-11-17
