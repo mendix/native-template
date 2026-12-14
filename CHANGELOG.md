@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- We fixed an issue on Android where building the app module directly (for example `./gradlew :app:assembleAppstoreRelease`) failed at the CMake configure step for most native libraries. We removed `org.gradle.configureondemand=true` from `android/gradle.properties`.
+
 ## [19.1.9] - 2026-11-23
 
 - We excluded react-native-vision-camera-barcode-scanner from iOS. The Barcode Scanner widget only uses it on Android; on iOS it uses Apple's built-in scanner from react-native-vision-camera.
