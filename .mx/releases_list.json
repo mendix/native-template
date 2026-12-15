@@ -1,5 +1,29 @@
 [
     {
+        "id": 481392798,
+        "tag_name": "v21.0.2",
+        "name": "Release 21.0.2",
+        "draft": false,
+        "prerelease": false,
+        "body": "* We fixed an issue where the Android release build failed in `:react-native-geocoder:checkReleaseAarMetadata` for apps using the Maps widget or the Geocode and Reverse geocode actions. The react-native-geocoder patch now uses the compile and target SDK versions of the template.",
+        "created_at": "2026-12-14T09:38:30Z",
+        "published_at": "2026-12-14T09:40:46Z",
+        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v21.0.2",
+        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v21.0.2"
+    },
+    {
+        "id": 475385431,
+        "tag_name": "v17.4.3",
+        "name": "Release 17.4.3",
+        "draft": false,
+        "prerelease": false,
+        "body": "- We fixed an issue on iOS where a deep link that cold started the app was not delivered to React Native, causing `Linking.getInitialURL()` to return `null`.",
+        "created_at": "2026-12-09T15:16:50Z",
+        "published_at": "2026-12-09T15:20:16Z",
+        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v17.4.3",
+        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v17.4.3"
+    },
+    {
         "id": 455429376,
         "tag_name": "v19.1.9",
         "name": "Release 19.1.9",
@@ -1174,29 +1198,5 @@
         "published_at": "2024-11-27T13:43:09Z",
         "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v10.0.0",
         "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v10.0.0"
-    },
-    {
-        "id": 177975970,
-        "tag_name": "v9.0.3",
-        "name": "Release 9.0.3",
-        "draft": false,
-        "prerelease": false,
-        "body": "- We upgraded Android SDK version to 35\r\n- We have updated `react-native-permissions` to version 4.1.5",
-        "created_at": "2024-10-02T11:18:09Z",
-        "published_at": "2024-10-02T11:19:28Z",
-        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v9.0.3",
-        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v9.0.3"
-    },
-    {
-        "id": 177752469,
-        "tag_name": "v7.0.19",
-        "name": "Release 7.0.19",
-        "draft": false,
-        "prerelease": false,
-        "body": "- We have updated react-native-permissions to version 3.6.1\r\n",
-        "created_at": "2024-10-01T08:57:00Z",
-        "published_at": "2024-10-01T08:59:23Z",
-        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v7.0.19",
-        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v7.0.19"
     }
 ]
