@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- We removed the Android build patch and the iOS header search paths for react-native-geocoder, since the Geocode and Reverse geocode actions of Nanoflow Commons and the Maps widget now use react-native-nitro-geolocation.
+
 ## [21.0.2] - 2026-12-14
 
 - We fixed an issue where the Android release build failed in `:react-native-geocoder:checkReleaseAarMetadata` for apps using the Maps widget or the Geocode and Reverse geocode actions. The react-native-geocoder patch now uses the compile and target SDK versions of the template.
