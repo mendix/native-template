@@ -1,27 +1,27 @@
 [
     {
-        "id": 486069969,
-        "tag_name": "v17.4.4",
-        "name": "Release 17.4.4",
-        "draft": true,
-        "prerelease": false,
-        "body": "* Merge pull request #1392 from mendix/moo/MOO-2564-ios-keyboard-avoidance-11.6 (6891e65c)",
-        "created_at": "2026-12-17T08:50:42Z",
-        "published_at": null,
-        "tarball_url": null,
-        "zipball_url": null
-    },
-    {
         "id": 485910666,
         "tag_name": "v19.1.10",
         "name": "Release 19.1.10",
         "draft": false,
         "prerelease": false,
-        "body": "- We fixed an issue on iOS where text inputs were not moved above the on-screen keyboard, so the keyboard could cover the input being edited.\r\n- We fixed an issue on Android where building the app module directly (for example `./gradlew :app:assembleAppstoreRelease`) failed at the CMake configure step for most native libraries. We removed `org.gradle.configureondemand=true` from `android/gradle.properties`.\r\n- We've fixed an issue where scrolling up in the Gallery widget got stuck or jumped when its items contained images.",
+        "body": "- We fixed an issue on iOS where text inputs were not moved above the on-screen keyboard, so the keyboard could cover the input being edited.\r\n- We fixed an issue on Android where building the app module directly (for example `./gradlew :app:assembleAppstoreRelease`) failed at the CMake configure step for most native libraries. We removed `org.gradle.configureondemand=true` from `android/gradle.properties`.\r\n- We fixed an issue on Android where the splash screen was stretched. The splash image now keeps its aspect ratio and is centered on all screen sizes.\r\n",
         "created_at": "2026-12-17T06:06:12Z",
         "published_at": "2026-12-17T06:08:32Z",
         "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v19.1.10",
         "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v19.1.10"
+    },
+    {
+        "id": 486069969,
+        "tag_name": "v17.4.4",
+        "name": "Release 17.4.4",
+        "draft": false,
+        "prerelease": false,
+        "body": "- We fixed an issue on iOS where text inputs were not moved above the on-screen keyboard, so the keyboard could cover the input being edited.\r\n- We fixed an issue on Android where building the app module directly (for example ./gradlew :app:assembleAppstoreRelease) failed at the CMake configure step for most native libraries. We removed org.gradle.configureondemand=true from android/gradle.properties.\r\n- We fixed an issue on Android where the splash screen was stretched. The splash image now keeps its aspect ratio and is centered on all screen sizes.\r\n",
+        "created_at": "2026-12-17T08:50:42Z",
+        "published_at": "2026-12-17T09:00:15Z",
+        "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v17.4.4",
+        "zipball_url": "https://api.github.com/repos/mendix/native-template/zipball/v17.4.4"
     },
     {
         "id": 481392798,
@@ -29,7 +29,7 @@
         "name": "Release 21.0.2",
         "draft": false,
         "prerelease": false,
-        "body": "* We fixed an issue where the Android release build failed in `:react-native-geocoder:checkReleaseAarMetadata` for apps using the Maps widget or the Geocode and Reverse geocode actions. The react-native-geocoder patch now uses the compile and target SDK versions of the template.\r\n* We've fixed an issue where scrolling up in the Gallery widget got stuck or jumped when its items contained images.",
+        "body": "* We fixed an issue where the Android release build failed in `:react-native-geocoder:checkReleaseAarMetadata` for apps using the Maps widget or the Geocode and Reverse geocode actions. The react-native-geocoder patch now uses the compile and target SDK versions of the template.\r\n* We fixed an issue on Android where the splash screen was stretched. The splash image now keeps its aspect ratio and is centered on all screen sizes.\r\n",
         "created_at": "2026-12-14T09:38:30Z",
         "published_at": "2026-12-14T09:40:46Z",
         "tarball_url": "https://api.github.com/repos/mendix/native-template/tarball/v21.0.2",
