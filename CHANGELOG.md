@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - We fixed an issue on iOS where text inputs were not moved above the on-screen keyboard, so the keyboard could cover the input being edited.
 - We fixed an issue on Android where building the app module directly (for example `./gradlew :app:assembleAppstoreRelease`) failed at the CMake configure step for most native libraries. We removed `org.gradle.configureondemand=true` from `android/gradle.properties`.
+- We removed the Android build patch and the iOS header search paths for react-native-geocoder, since the Geocode and Reverse geocode actions of Nanoflow Commons and the Maps widget now use react-native-nitro-geolocation.
 
 ## [21.0.2] - 2026-12-14
 
