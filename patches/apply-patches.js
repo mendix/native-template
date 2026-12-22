@@ -3,12 +3,9 @@ const { copyFileSync, unlinkSync } = require('fs');
 const { join } = require("path");
 const rootDir = process.cwd();
 
-const patchOperations = [
-    {
-        dependency: "react-native-geocoder",
-        patchFile: "react-native-geocoder+0.5.0.patch"
-    }
-];
+// Patches for dependencies that are only present when injected by a module or widget.
+// Add entries as { dependency: "<package-name>", patchFile: "<file in intermediary-patches/>" }.
+const patchOperations = [];
 
 function hasDependency(name) {
     try {
