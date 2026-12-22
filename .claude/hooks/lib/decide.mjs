@@ -23,6 +23,7 @@ export function validatePolicy(raw) {
     const strs = a => Array.isArray(a) && a.every(x => typeof x === 'string');
     if (!strs(p.protectedBranches)) err.push('protectedBranches must be a list of strings');
     if (!Array.isArray(p.commands) || !p.commands.every(c => c && ['ask', 'deny'].includes(c.decision) && typeof c.reason === 'string' && ['script', 'program', 'path'].some(k => typeof c[k] === 'string'))) err.push('commands entries need decision, reason and one of script, program or path');
+    else if (!p.commands.every(c => ['args', 'exceptArgs', 'skipArgs'].every(k => c[k] === undefined || strs(c[k])))) err.push('commands args, exceptArgs and skipArgs must be lists of strings');
     if (!Array.isArray(p.bypassMarkers) || !p.bypassMarkers.every(m => m && typeof m.text === 'string' && typeof m.reason === 'string')) err.push('bypassMarkers entries need text and reason');
     if (!p.secretScan || !strs(p.secretScan.skipPaths)) err.push('secretScan.skipPaths must be a list of strings');
     if (p.conventions !== undefined && (typeof p.conventions !== 'object' || p.conventions === null)) err.push('conventions must be an object');
