@@ -1,6 +1,6 @@
 # Contributing to native-template
 
-This repository is the baseline React Native app that Native Mobile Builder copies into every customer app. Every change here reaches customer apps on their next template upgrade. This guide is for contributors, human or AI assistant. You are on the `master` line.
+This repository is the baseline React Native app that Native Mobile Builder copies into every customer app. Every change here reaches customer apps on their next template upgrade. This guide is for contributors, human or AI assistant. You are on the `release/21.x.x` line.
 
 <!-- Sources: README.md. Verified 2026-12-14. -->
 

@@ -50,7 +50,7 @@ If you contribute to `mendix/native-template` itself, follow `CONTRIBUTING.md` i
 
 ## Build and debug locally
 
-The upstream CI workflows show the exact order of commands: [Android](https://github.com/mendix/native-template/blob/master/.github/workflows/android-build-custom-dev-app.yml) and [iOS](https://github.com/mendix/native-template/blob/master/.github/workflows/ios-build-custom-dev-app.yml). The Mendix docs describe [building locally](https://docs.mendix.com/refguide/mobile/distributing-mobile-apps/building-native-apps/native-build-locally/) and [building locally manually](https://docs.mendix.com/refguide/mobile/distributing-mobile-apps/building-native-apps/native-build-locally-manually/).
+The upstream CI workflows show the exact order of commands: [Android](https://github.com/mendix/native-template/blob/release/21.x.x/.github/workflows/android-build-custom-dev-app.yml) and [iOS](https://github.com/mendix/native-template/blob/release/21.x.x/.github/workflows/ios-build-custom-dev-app.yml). The Mendix docs describe [building locally](https://docs.mendix.com/refguide/mobile/distributing-mobile-apps/building-native-apps/native-build-locally/) and [building locally manually](https://docs.mendix.com/refguide/mobile/distributing-mobile-apps/building-native-apps/native-build-locally-manually/).
 
 -   `npm ci`: the `preinstall` step removes the files listed in `stale_files`, and `postinstall` applies the template's patches. Use `npm install <package>` only when you change dependencies on purpose.
 -   `npm run configure` after `config.json` changed (always needed with a GitHub repository).
