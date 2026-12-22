@@ -1282,6 +1282,78 @@
         "policy": "base"
     },
     {
+        "id": "h9-lanes-ci-build-none",
+        "row": "H9",
+        "command": "bundle exec fastlane ci_build",
+        "expect": null,
+        "fixture": "feature",
+        "policy": "lanes"
+    },
+    {
+        "id": "h9-lanes-ios-ci-build-none",
+        "row": "H9",
+        "command": "fastlane ios ci_build",
+        "expect": null,
+        "fixture": "feature",
+        "policy": "lanes"
+    },
+    {
+        "id": "h9-lanes-android-ci-build-options-none",
+        "row": "H9",
+        "command": "bundle exec fastlane android ci_build skip_pods:true",
+        "expect": null,
+        "fixture": "feature",
+        "policy": "lanes"
+    },
+    {
+        "id": "h9-lanes-ios-upload-deny",
+        "row": "H9",
+        "command": "bundle exec fastlane ios upload_testflight dry_run:true",
+        "expect": "deny",
+        "fixture": "feature",
+        "policy": "lanes"
+    },
+    {
+        "id": "h9-lanes-android-signed-deny",
+        "row": "H9",
+        "command": "fastlane android signed_build",
+        "expect": "deny",
+        "fixture": "feature",
+        "policy": "lanes"
+    },
+    {
+        "id": "h9-lanes-ci-build-then-lane-ask",
+        "row": "H10",
+        "command": "fastlane ci_build upload_testflight",
+        "expect": "ask",
+        "fixture": "feature",
+        "policy": "lanes"
+    },
+    {
+        "id": "h9-lanes-flag-value-ask",
+        "row": "H10",
+        "command": "fastlane --env prod ci_build",
+        "expect": "ask",
+        "fixture": "feature",
+        "policy": "lanes"
+    },
+    {
+        "id": "h9-lanes-other-lane-ask",
+        "row": "H10",
+        "command": "fastlane debug_internal",
+        "expect": "ask",
+        "fixture": "feature",
+        "policy": "lanes"
+    },
+    {
+        "id": "h9-lanes-platform-only-ask",
+        "row": "H10",
+        "command": "fastlane ios",
+        "expect": "ask",
+        "fixture": "feature",
+        "policy": "lanes"
+    },
+    {
         "id": "h9-npm-test-none",
         "row": "H9",
         "command": "npm test",
