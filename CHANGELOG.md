@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - We removed the Android build patch and the iOS header search paths for react-native-geocoder, since the Geocode and Reverse geocode actions of Nanoflow Commons and the Maps widget now use react-native-nitro-geolocation.
 
+## [19.1.10] - 2026-12-17
+
+- We fixed an issue on iOS where text inputs were not moved above the on-screen keyboard, so the keyboard could cover the input being edited.
+- We fixed an issue on Android where building the app module directly (for example `./gradlew :app:assembleAppstoreRelease`) failed at the CMake configure step for most native libraries. We removed `org.gradle.configureondemand=true` from `android/gradle.properties`.
+
 ## [19.1.9] - 2026-11-23
 
 - We excluded react-native-vision-camera-barcode-scanner from iOS. The Barcode Scanner widget only uses it on Android; on iOS it uses Apple's built-in scanner from react-native-vision-camera.
@@ -15,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - We updated react-native-video from v6.19.2 to v6.19.3.
 - We removed the unused react-native-track-player library and its patch.
 - We pinned the Hermes compiler (`hermes-compiler`) to 0.15.1 so it matches the Hermes V0 engine. Previously the Android build compiled the Developer App bundle with the Hermes V1 compiler, causing "Wrong bytecode version. Expected 96 but got 98" on launch.
+- We fixed an issue on Android where the splash screen was stretched. The splash image now keeps its aspect ratio and is centered on all screen sizes.
 
 ## [19.1.8] - 2026-10-28
 
