@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { evaluate, RISKY_WORDS } from './lib/decide.mjs';
 import { createGit } from './lib/git.mjs';
 
-export const GUARD_VERSION = '1.0.0';
+export const GUARD_VERSION = '1.1.0';
 
 function loadPolicy() {
     const file = path.join(path.dirname(fileURLToPath(import.meta.url)), 'policy.json');

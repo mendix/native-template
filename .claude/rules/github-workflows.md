@@ -7,7 +7,8 @@ Purpose: rules for editing GitHub Actions workflows and scripts in this reposito
 
 <!-- Shared file: identical in mendix/native-template, native-widgets and make-it-native. Change all three together. -->
 
--   Read secrets only from repository or organization secrets (`${{ secrets.NAME }}`). Never write a secret value, token or key into a workflow, script or log.
+-   Read secrets only from repository, environment or organization secrets (`${{ secrets.NAME }}`). Never write a secret value, token or key into a workflow, script or log.
+-   Where a job signs or uploads through an environment with required reviewers, keep that protection and keep those secrets in the environment.
 -   Pin third-party actions to a full commit SHA and keep the version in a trailing comment.
 -   Never use `pull_request_target` or `workflow_run` with a checkout of pull request code. If you need write permissions, split the workflow so that untrusted code never runs with them.
 -   Give each job the least `permissions` it needs.

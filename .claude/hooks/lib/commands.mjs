@@ -366,8 +366,14 @@ export function analyzePolicyCommands(item, policy) {
         const mk = c.decision === 'deny' ? deny : ask;
         if (c.script !== undefined && script !== null && globToRegExp(c.script).test(script)) out.push(mk(`${c.script}: ${c.reason}`));
         if (c.program !== undefined && item.program === c.program) {
-            const first = firstWords(item.args)[0];
-            if (!c.args || c.args.includes(first)) out.push(mk(`${c.program}${c.args ? ` ${first}` : ''}: ${c.reason}`));
+            // `skipArgs`: leading words to skip (fastlane's `ios`/`android`). `args`: the entry matches only these
+            // first words. `exceptArgs`: it matches every first word but these, and only when the rest are key:value options.
+            const words = firstWords(item.args);
+            let k = 0;
+            while (k < words.length && (c.skipArgs ?? []).includes(words[k])) k++;
+            const first = words[k];
+            const excepted = (c.exceptArgs ?? []).includes(first) && words.slice(k + 1).every(w => w.includes(':'));
+            if ((!c.args || c.args.includes(first)) && !excepted) out.push(mk(`${c.program}${c.args || c.exceptArgs ? ` ${first ?? ''}`.trimEnd() : ''}: ${c.reason}`));
         }
         if (c.path !== undefined && item.args.some(a => a.replace(/\\/g, '/').replace(/^\.\//, '').endsWith(c.path))) out.push(mk(`${c.path}: ${c.reason}`));
     }
