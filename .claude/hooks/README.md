@@ -24,6 +24,8 @@ This folder is export-ignored: it is in the repository but never reaches app pro
 | H11  | piping a download into a shell; recursive delete outside the repository or of the root, `.git`, `/` or `~`                                                                      | deny                                                |
 | H12  | a prompt that contains a token or private key                                                                                                                                   | block                                               |
 
+`commands` entries in `policy.json` match an npm `script`, a `path` among the arguments, or a `program`. A `program` entry can narrow on the first word: `args` lists the words it matches, `exceptArgs` the words it lets through (only when every later word is a `key:value` option), and `skipArgs` the leading words it passes over first, such as fastlane's `ios` and `android`.
+
 The most restrictive decision wins. An `ask` only appears as a prompt in the permission modes `default`, `acceptEdits` and `plan`. In every other mode it becomes a deny that tells you to run the command yourself. An internal error is a deny only when the command mentions push, commit, publish, release or fastlane.
 
 ## Limits

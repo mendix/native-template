@@ -42,6 +42,19 @@ const POLICIES = {
         secretScan: { skipPaths: ['configs/e2e/google-services.json'] },
         conventions: {},
     },
+    lanes: {
+        schemaVersion: 1,
+        defaultBranch: 'main',
+        protectedBranches: ['main'],
+        commands: [
+            { program: 'fastlane', skipArgs: ['ios', 'android'], args: ['upload_testflight', 'signed_build'], decision: 'deny', reason: 'signs or uploads a build' },
+            { program: 'fastlane', skipArgs: ['ios', 'android'], exceptArgs: ['ci_build'], decision: 'ask', reason: 'runs a lane' },
+        ],
+        bypassMarkers: [],
+        secretScan: { skipPaths: [] },
+        conventions: {},
+    },
+    badArgs: { schemaVersion: 1, defaultBranch: 'main', protectedBranches: ['main'], commands: [{ program: 'fastlane', exceptArgs: 'ci_build', decision: 'ask', reason: 'x' }], bypassMarkers: [], secretScan: { skipPaths: [] }, conventions: {} },
     invalid: { schemaVersion: 2 },
 };
 
@@ -131,6 +144,8 @@ test('policy validation rejects bad shapes', () => {
     assert.ok(validatePolicy({ ...POLICIES.base, commands: [{ decision: 'allow', reason: 'x', script: 'y' }] }).error);
     assert.ok(validatePolicy({ ...POLICIES.base, protectedBranches: 'main' }).error);
     assert.ok(validatePolicy(null).error);
+    assert.ok(validatePolicy(POLICIES.lanes).error === undefined);
+    assert.ok(validatePolicy(POLICIES.badArgs).error.includes('exceptArgs'));
 });
 
 test('parser: wrappers, nested shells, quotes and heredocs', () => {
