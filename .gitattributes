@@ -1,0 +1,6 @@
+# Contributor tooling for this repository. Kept out of source archives (the zips that
+# Native Mobile Builder downloads), so it never reaches app projects. AGENTS.md ships on purpose.
+/.claude export-ignore
+/CLAUDE.md export-ignore
+/CONTRIBUTING.md export-ignore
+/.gitattributes export-ignore
