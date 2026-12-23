@@ -26,7 +26,7 @@ This folder is export-ignored: it is in the repository but never reaches app pro
 
 `commands` entries in `policy.json` match an npm `script`, a `path` among the arguments, or a `program`. A `program` entry can narrow on the first word: `args` lists the words it matches, `exceptArgs` the words it lets through (only when every later word is a `key:value` option), and `skipArgs` the leading words it passes over first, such as fastlane's `ios` and `android`.
 
-The most restrictive decision wins. An `ask` only appears as a prompt in the permission modes `default`, `acceptEdits`, `plan` and `auto`. In every other mode it becomes a deny that tells you to run the command yourself. An internal error is a deny only when the command mentions push, commit, publish, release or fastlane.
+The most restrictive decision wins. An `ask` appears as a prompt only in the permission modes listed in `ASK_MODES` in `lib/decide.mjs`; in every other mode it becomes a deny that tells you to run the command yourself. An internal error is a deny only when the command mentions push, commit, publish, release or fastlane.
 
 ## Limits
 
@@ -48,4 +48,4 @@ The cases are in `test/cases.json`, one per rule row plus Windows paths. The tes
 
 ## Change it
 
-Edit the files in a pull request, never from a session (`Edit(/.claude/hooks/**)` is denied). `guard.mjs`, `lib/`, `test/` and this file are shared across the three repositories and carry `GUARD_VERSION`; change them everywhere together. Add a case to `cases.json` for every rule you change. How to switch the hooks off for yourself has not been confirmed with a real session yet; until it is, ask a maintainer rather than editing the hook files.
+Edit the files in a pull request, never from a session (`Edit(/.claude/hooks/**)` is denied). `guard.mjs`, `lib/`, `test/` and this file are shared across the three repositories and carry `GUARD_VERSION`; change them everywhere together. Add a case to `cases.json` for every rule you change. To switch the hooks off for yourself, ask a maintainer; do not edit the hook files.

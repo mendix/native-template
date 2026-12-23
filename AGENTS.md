@@ -4,7 +4,7 @@ This guide is for developers of a Mendix native app whose native project came fr
 
 If you contribute to `mendix/native-template` itself, follow `CONTRIBUTING.md` instead (it exists only in the template repository, not in your app).
 
-<!-- Sources: README.md. Verified 2026-12-14. -->
+<!-- Sources: README.md. -->
 
 ## Support: read this first
 
@@ -16,10 +16,11 @@ If you contribute to `mendix/native-template` itself, follow `CONTRIBUTING.md` i
     -   a [custom developer app](https://docs.mendix.com/refguide/mobile/distributing-mobile-apps/building-native-apps/how-to-devapps/).
 -   Assistant behaviour: when asked to modify the template, say once that it is unsupported and offer the supported route. If the user goes ahead, keep the change minimal and keep a list of the changes so they can be re-applied after an upgrade.
 
-<!-- Sources: docs pages "Native Template" and "Create a Custom Developer App" (https://docs.mendix.com/refguide/mobile/distributing-mobile-apps/building-native-apps/native-template/), checked 2026-12-14. -->
+<!-- Sources: docs pages "Native Template" and "Create a Custom Developer App" (https://docs.mendix.com/refguide/mobile/distributing-mobile-apps/building-native-apps/native-template/). -->
 
 ## What Native Mobile Builder changes in this project (as of 2026-12-11; re-verify in your git history after a build or an upgrade)
 
+-   Native Mobile Builder changes over time: its [release notes](https://docs.mendix.com/releasenotes/mobile/mendix-native-mobile-builder/) list what changed after this date.
 -   Each build writes:
     -   `config.json`;
     -   `package.json` dependencies: native dependencies that your widgets and modules declare are added, and the module's version wins over a version you added by hand;
@@ -36,7 +37,7 @@ If you contribute to `mendix/native-template` itself, follow `CONTRIBUTING.md` i
     -   icons, splash images and fonts are kept.
 -   So **do not edit this `AGENTS.md`**: an upgrade replaces it. Put your own instructions in your own `CLAUDE.md` whose first line is `@AGENTS.md` (without that line Claude Code stops reading this file), in `CLAUDE.local.md`, or in `.claude/`. The template ships none of these. Before an upgrade, read the template `CHANGELOG.md` and compare your customizations with the new version.
 
-<!-- Sources: Native Mobile Builder behaviour (create, upgrade and build flows), verified 2026-12-11; the Native Template docs page. -->
+<!-- Sources: Native Mobile Builder behaviour (create, upgrade and build flows); the Native Template docs page. -->
 
 ## Check versions first (most failures are mismatches)
 
@@ -45,7 +46,7 @@ If you contribute to `mendix/native-template` itself, follow `CONTRIBUTING.md` i
 -   The developer app must match Studio Pro too: see the [Make It Native release notes](https://docs.mendix.com/releasenotes/mobile/make-it-native-parent/), or build a custom developer app.
 -   Tool versions come from the files, never from memory: `.nvmrc`, `Gemfile` and `Gemfile.lock`, `android/gradle/wrapper/gradle-wrapper.properties`.
 
-<!-- Sources: mendix_version.json; the Native Template docs page; CHANGELOG.md of this line. Verified 2026-12-14. -->
+<!-- Sources: mendix_version.json; the Native Template docs page; CHANGELOG.md of this line. -->
 
 ## Build and debug locally
 
@@ -58,7 +59,7 @@ The upstream CI workflows show the exact order of commands: [Android](https://gi
 -   The two workflows linked above show the order a CI build uses.
 -   Logs: the Xcode console and `adb logcat`. See [Debugging Native Apps](https://docs.mendix.com/refguide/mobile/distributing-mobile-apps/native-debug/).
 
-<!-- Sources: package.json scripts, the two upstream workflows, appcenter-pre-build.sh, the "Build a Mendix Native App Locally" docs pages and "Create a Custom Developer App" (Dev scheme, devDebug variant). Verified 2026-12-14. -->
+<!-- Sources: package.json scripts, the two upstream workflows, appcenter-pre-build.sh, the "Build a Mendix Native App Locally" docs pages and "Create a Custom Developer App" (Dev scheme, devDebug variant). -->
 
 ## Common failures (symptom, check, fix)
 
@@ -67,7 +68,7 @@ The upstream CI workflows show the exact order of commands: [Android](https://gi
 -   A capability is enabled in Native Mobile Builder but the feature is missing: check `capabilities.*.json`, then run `npm run configure` (GitHub repository).
 -   A bundle or Hermes error at start: the bundle came from a Studio Pro version that the template does not match (`mendix_version.json`).
 -   `pod install` fails: use `bundle exec`, check the Ruby and CocoaPods versions in `Gemfile.lock`, and run `pod repo update`. Never edit `Podfile.lock` by hand.
--   Gradle or JDK errors: use the JDK that the wrapper needs (the upstream workflow uses 17 as of 2026-12-14), then `./gradlew clean`.
+-   Gradle or JDK errors: use the JDK that the wrapper needs (the `java-version` in the Android workflow linked above), then `./gradlew clean`.
 -   Push notifications are enabled but the build fails: the Firebase files are missing.
 -   Your customizations are gone after an upgrade: compare with the commit before the `[NBUI]` upgrade commit.
 

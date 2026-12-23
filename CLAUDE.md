@@ -6,9 +6,7 @@
 
 -   Start Claude Code at the repository root: project settings and hooks load only from there.
 -   Area guides in `.claude/rules/` load when you touch matching files.
--   Guardrails (details in `.claude/hooks/README.md`):
-    -   denied: pushes to protected branches and tags, hook skipping, publish and release commands, staged secrets, commits on protected branches;
-    -   asked: other pushes and destructive git commands.
+-   Guardrails: `.claude/hooks/README.md` lists what the hooks deny and what they ask.
 -   These checks are best effort, not a sandbox. Branch protection and code review are the real controls.
 -   Do not edit `.claude/hooks/` or `.claude/settings*.json` from a session; propose the change in a pull request.
 -   When a prompt is declined, stop. Do not try another way to run the same action.
