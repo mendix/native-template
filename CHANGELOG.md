@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+- We added `AGENTS.md`, guidance for AI coding assistants working on your app. Native Mobile Builder replaces this file on every template upgrade. If your app already has its own `AGENTS.md`, move your instructions to `CLAUDE.md` before upgrading.
+
 ## [17.4.4] - 2026-12-17
 
 - We fixed an issue on iOS where text inputs were not moved above the on-screen keyboard, so the keyboard could cover the input being edited.
