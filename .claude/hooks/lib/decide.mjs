@@ -5,8 +5,8 @@ import { analyzeBuiltIns, analyzeDelete, analyzeGit, analyzePipe, analyzePolicyC
 import { tokenHits } from './secrets.mjs';
 
 // Permission modes in which a hook `ask` shows a prompt that a human answers. In every other mode an ask
-// becomes a deny that tells the user to run the command themselves. Until a manual check with a real session says otherwise (auto mode is not included), this list is the safe default.
-export const ASK_MODES = ['default', 'acceptEdits', 'plan'];
+// becomes a deny that tells the user to run the command themselves. Auto mode was checked with a real session (2026-12-23): a hook ask shows a prompt there too.
+export const ASK_MODES = ['default', 'acceptEdits', 'plan', 'auto'];
 export const RISKY_WORDS = /\b(push|commit|publish|release|fastlane)\b/i;
 
 const LAUNCHERS = new Set(['start-process', 'saps', 'start', 'invoke-command', 'icm', 'invoke-item', 'ii', '.', 'source']);
