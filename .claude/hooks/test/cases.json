@@ -380,6 +380,14 @@
         "permission_mode": "plan"
     },
     {
+        "id": "h2-push-ask-auto",
+        "row": "H2",
+        "command": "git push origin feature/x",
+        "expect": "ask",
+        "fixture": "feature",
+        "permission_mode": "auto"
+    },
+    {
         "id": "h3-commit-no-verify",
         "row": "H3",
         "command": "git commit --no-verify -m x",
