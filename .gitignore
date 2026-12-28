@@ -62,6 +62,10 @@ buck-out/
 */fastlane/report.xml
 */fastlane/Preview.html
 */fastlane/screenshots
+/fastlane/report.xml
+/fastlane/README.md
+# Signed apps from the fastlane lanes in fastlane/Fastfile
+/artifacts/
 
 # Bundle artifact
 *.jsbundle
