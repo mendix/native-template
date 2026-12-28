@@ -1,0 +1,188 @@
+# Builds, signs, and publishes the Mendix native app on GitHub Actions.
+# Run from the repository root, for example: bundle exec fastlane android build track:internal
+require "json"
+require "securerandom"
+
+# Lane code runs in the fastlane folder, so the repository root is one level up
+ROOT = File.expand_path("..")
+CONFIG_PATH = File.join(ROOT, "config.json")
+ARTIFACTS_PATH = File.join(ROOT, "artifacts")
+
+# config.json is written by Mendix Native Mobile Builder
+def app_config
+  JSON.parse(File.read(CONFIG_PATH))
+end
+
+# Stores the build number in config.json and applies the configuration to the native projects.
+# npm run configure sets versionCode/versionName (Android) and CFBundleVersion/CFBundleShortVersionString (iOS).
+def configure_app(build_number)
+  config = app_config
+  config["buildNumber"] = build_number
+  File.write(CONFIG_PATH, "#{JSON.pretty_generate(config)}\n")
+  Dir.chdir(ROOT) { sh("npm", "run", "configure") }
+end
+
+def require_env(*names)
+  names.each { |name| UI.user_error!("#{name} is not set") if ENV[name].to_s.empty? }
+end
+
+def require_file(env_name)
+  path = File.expand_path(ENV[env_name].to_s)
+  UI.user_error!("File not found: set #{env_name}") unless File.file?(path)
+  path
+end
+
+platform :android do
+  desc "Build a signed Android App Bundle (AAB) and APK, and optionally upload the AAB to Google Play"
+  desc "Options: track (none, internal, alpha, beta, production), rollout (0-1, production only), dry_run"
+  lane :build do |options|
+    track = (options[:track] || "none").to_s
+    upload = track != "none"
+    dry_run = options[:dry_run].to_s == "true"
+    package_name = app_config["appIdentifier"]
+    keystore_path = require_file("ANDROID_KEYSTORE_PATH")
+    require_env("ANDROID_KEYSTORE_PASSWORD", "ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD")
+
+    # The workflow only passes the Google Play key to manual runs that upload
+    use_play = !ENV["SUPPLY_JSON_KEY_DATA"].to_s.empty?
+    UI.user_error!("Uploading to Google Play needs the GOOGLE_PLAY_JSON_KEY secret") if upload && !use_play && !dry_run
+
+    # Version code: one more than the highest on any Google Play track, or the value in config.json
+    version_code = app_config["buildNumber"].to_i
+    if use_play
+      play_version_codes = %w[production beta alpha internal].flat_map do |play_track|
+        Array(google_play_track_version_codes(package_name: package_name, track: play_track)).compact.map(&:to_i)
+      end
+      version_code = [version_code, *play_version_codes].max + 1
+    end
+    UI.message("Building #{package_name} #{app_config['appVersion']} (#{version_code})")
+    configure_app(version_code)
+
+    gradle(
+      project_dir: File.join(ROOT, "android"),
+      tasks: ["bundleAppstoreRelease", "assembleAppstoreRelease"],
+      flags: "--stacktrace",
+      print_command: false, # keeps the signing passwords out of the log
+      properties: {
+        "android.injected.signing.store.file" => keystore_path,
+        "android.injected.signing.store.password" => ENV["ANDROID_KEYSTORE_PASSWORD"],
+        "android.injected.signing.key.alias" => ENV["ANDROID_KEY_ALIAS"],
+        "android.injected.signing.key.password" => ENV["ANDROID_KEY_PASSWORD"],
+      },
+    )
+    aab_path = lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH]
+    FileUtils.mkdir_p(ARTIFACTS_PATH)
+    FileUtils.cp([aab_path, *lane_context[SharedValues::GRADLE_ALL_APK_OUTPUT_PATHS]], ARTIFACTS_PATH)
+
+    next unless upload
+    if dry_run
+      UI.important("dry_run: skipping the upload to the Google Play #{track} track")
+      next
+    end
+
+    rollout = options[:rollout].to_s.empty? ? 1.0 : options[:rollout].to_f
+    staged = track == "production" && rollout < 1
+    supply(
+      package_name: package_name,
+      track: track,
+      aab: aab_path,
+      release_status: staged ? "inProgress" : "completed",
+      rollout: staged ? rollout.to_s : nil,
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+    )
+  end
+end
+
+platform :ios do
+  desc "Build a signed App Store IPA, and optionally upload it to TestFlight"
+  desc "Options: destination (none, testflight), groups (external TestFlight groups, comma-separated), dry_run"
+  lane :build do |options|
+    destination = (options[:destination] || "none").to_s
+    upload = destination == "testflight"
+    groups = options[:groups].to_s.split(",").map(&:strip).reject(&:empty?)
+    dry_run = options[:dry_run].to_s == "true"
+    bundle_id = app_config["appIdentifier"]
+    certificate_path = require_file("IOS_DISTRIBUTION_CERT_PATH")
+    profile_path = require_file("IOS_APPSTORE_PROFILE_PATH")
+    require_env("IOS_DISTRIBUTION_CERT_PASSWORD")
+
+    # The workflow only passes the App Store Connect API key to manual runs that upload
+    use_app_store_connect = !ENV["APP_STORE_CONNECT_API_KEY_KEY_ID"].to_s.empty?
+    if upload && !use_app_store_connect && !dry_run
+      UI.user_error!("Uploading to TestFlight needs the App Store Connect API key secrets")
+    end
+    app_store_connect_api_key(is_key_content_base64: true) if use_app_store_connect
+
+    # Build number: one more than the highest TestFlight build of any version, or the value in config.json
+    build_number = app_config["buildNumber"].to_i
+    if use_app_store_connect
+      build_number = [
+        build_number,
+        latest_testflight_build_number(app_identifier: bundle_id, initial_build_number: 0).to_i,
+        latest_testflight_build_number(app_identifier: bundle_id, version: app_config["appVersion"], initial_build_number: 0).to_i,
+      ].max + 1
+    end
+    UI.message("Building #{bundle_id} #{app_config['appVersion']} (#{build_number})")
+    configure_app(build_number)
+    cocoapods(podfile: File.join(ROOT, "ios", "Podfile"))
+
+    # Temporary keychain that holds only the distribution certificate; deleted at the end
+    keychain_name = "ci-signing"
+    keychain_password = SecureRandom.hex(32)
+    delete_keychain(name: keychain_name) if File.exist?(File.expand_path("~/Library/Keychains/#{keychain_name}-db"))
+    create_keychain(name: keychain_name, password: keychain_password, unlock: true, timeout: 0, default_keychain: false, add_to_search_list: true)
+    begin
+      import_certificate(
+        certificate_path: certificate_path,
+        certificate_password: ENV["IOS_DISTRIBUTION_CERT_PASSWORD"],
+        keychain_name: keychain_name,
+        keychain_password: keychain_password,
+      )
+      install_provisioning_profile(path: profile_path)
+      profile = FastlaneCore::ProvisioningProfile.parse(profile_path)
+
+      # Manual signing for the app target only; this changes the project on the build machine, not in the repository
+      update_code_signing_settings(
+        path: File.join(ROOT, "ios", "nativeTemplate.xcodeproj"),
+        use_automatic_signing: false,
+        team_id: profile["TeamIdentifier"].first,
+        targets: ["nativeTemplate"],
+        build_configurations: ["Release"],
+        code_sign_identity: "Apple Distribution",
+        profile_name: profile["Name"],
+      )
+
+      gym(
+        workspace: File.join(ROOT, "ios", "NativeTemplate.xcworkspace"),
+        scheme: "nativeTemplate",
+        configuration: "Release",
+        export_method: "app-store-connect",
+        export_options: { provisioningProfiles: { bundle_id => profile["Name"] } },
+        output_directory: ARTIFACTS_PATH,
+        output_name: "app",
+      )
+
+      next unless upload
+      if dry_run
+        UI.important("dry_run: skipping the upload to TestFlight")
+        next
+      end
+
+      upload_to_testflight(
+        ipa: File.join(ARTIFACTS_PATH, "app.ipa"),
+        skip_submission: groups.empty?,
+        # Distributing to external groups waits for Apple's processing and submits the build for Beta App Review
+        skip_waiting_for_build_processing: groups.empty?,
+        distribute_external: groups.any?,
+        groups: groups.any? ? groups : nil,
+        changelog: groups.any? ? "Build #{app_config['appVersion']} (#{build_number})" : nil,
+      )
+    ensure
+      delete_keychain(name: keychain_name)
+    end
+  end
+end

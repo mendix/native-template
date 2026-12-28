@@ -1,0 +1,5 @@
+# Ruby gems for the GitHub Actions workflow.
+# Includes the native template's own Gemfile (CocoaPods), so template updates keep working.
+eval_gemfile File.join(__dir__, "..", "Gemfile")
+
+gem "fastlane"

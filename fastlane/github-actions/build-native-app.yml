@@ -1,0 +1,186 @@
+name: Build Native App
+
+# Builds signed Android and iOS apps with fastlane (fastlane/Fastfile).
+# - Every push to master (for example, from Mendix Native Mobile Builder) builds signed apps without uploading them.
+# - Run the workflow manually to upload to Google Play or TestFlight. Only these runs receive the store credentials.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: "Platforms"
+        type: choice
+        options: [both, android, ios]
+        default: both
+      android_track:
+        description: "Google Play track (none = build only, alpha = closed testing, beta = open testing)"
+        type: choice
+        options: [none, internal, alpha, beta, production]
+        default: none
+      android_rollout:
+        description: "Production rollout (share of users, for example 0.1 for 10%)"
+        type: string
+        default: "1"
+      ios_destination:
+        description: "TestFlight (testflight = upload the iOS app)"
+        type: choice
+        options: [none, testflight]
+        default: none
+      ios_external_groups:
+        description: "External TestFlight groups (optional, comma-separated)"
+        type: string
+        default: ""
+      dry_run:
+        description: "Dry run (build and sign, but skip the upload)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  # A newer push replaces an older push build; manual runs (uploads) are never cancelled
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
+env:
+  BUNDLE_GEMFILE: ${{ github.workspace }}/fastlane/Gemfile
+  FASTLANE_SKIP_UPDATE_CHECK: "1"
+  FASTLANE_HIDE_CHANGELOG: "1"
+
+jobs:
+  android:
+    name: Android
+    if: github.event_name == 'push' || inputs.platforms != 'ios'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      # The Android build needs more disk space than the runner has free, so remove preinstalled tools it does not use
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium /opt/az
+          sudo docker image prune --all --force > /dev/null
+          df -h /
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+
+      - name: Install npm packages
+        run: npm ci
+
+      - name: Decode upload keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then echo "::error::Secret ANDROID_KEYSTORE_BASE64 is not set"; exit 1; fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.keystore"
+
+      - name: Build and upload
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/upload.keystore
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          # Store credentials are only passed to manual runs that upload
+          SUPPLY_JSON_KEY_DATA: ${{ github.event_name == 'workflow_dispatch' && inputs.android_track != 'none' && secrets.GOOGLE_PLAY_JSON_KEY || '' }}
+          TRACK: ${{ inputs.android_track || 'none' }}
+          ROLLOUT: ${{ inputs.android_rollout || '1' }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: bundle exec fastlane android build track:"$TRACK" rollout:"$ROLLOUT" dry_run:"$DRY_RUN"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: |
+            artifacts/*.aab
+            artifacts/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  ios:
+    name: iOS
+    if: github.event_name == 'push' || inputs.platforms != 'android'
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      XCODE_VERSION: "26.4"
+      # fastlane reads the Xcode build settings first; the default 3-second timeout is too short on hosted runners
+      FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: "120"
+      FASTLANE_XCODEBUILD_SETTINGS_RETRIES: "4"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Select Xcode
+        run: |
+          XCODE_APP=$(ls -d /Applications/Xcode_${XCODE_VERSION}*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$XCODE_APP" ]; then echo "::error::Xcode $XCODE_VERSION is not installed on this runner"; ls -d /Applications/Xcode*.app; exit 1; fi
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          xcodebuild -version
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+
+      - name: Install npm packages
+        run: npm ci
+
+      - uses: actions/cache@v6
+        with:
+          path: ios/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('ios/Podfile.lock', 'package-lock.json') }}
+
+      - name: Decode signing certificate and provisioning profile
+        env:
+          IOS_DISTRIBUTION_CERT_P12_BASE64: ${{ secrets.IOS_DISTRIBUTION_CERT_P12_BASE64 }}
+          IOS_APPSTORE_PROFILE_BASE64: ${{ secrets.IOS_APPSTORE_PROFILE_BASE64 }}
+        run: |
+          if [ -z "$IOS_DISTRIBUTION_CERT_P12_BASE64" ]; then echo "::error::Secret IOS_DISTRIBUTION_CERT_P12_BASE64 is not set"; exit 1; fi
+          if [ -z "$IOS_APPSTORE_PROFILE_BASE64" ]; then echo "::error::Secret IOS_APPSTORE_PROFILE_BASE64 is not set"; exit 1; fi
+          echo "$IOS_DISTRIBUTION_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/distribution.p12"
+          echo "$IOS_APPSTORE_PROFILE_BASE64" | base64 --decode > "$RUNNER_TEMP/appstore.mobileprovision"
+
+      - name: Build and upload
+        env:
+          IOS_DISTRIBUTION_CERT_PATH: ${{ runner.temp }}/distribution.p12
+          IOS_DISTRIBUTION_CERT_PASSWORD: ${{ secrets.IOS_DISTRIBUTION_CERT_PASSWORD }}
+          IOS_APPSTORE_PROFILE_PATH: ${{ runner.temp }}/appstore.mobileprovision
+          # Store credentials are only passed to manual runs that upload
+          APP_STORE_CONNECT_API_KEY_KEY_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.ios_destination != 'none' && secrets.APP_STORE_CONNECT_API_KEY_ID || '' }}
+          APP_STORE_CONNECT_API_KEY_ISSUER_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.ios_destination != 'none' && secrets.APP_STORE_CONNECT_API_ISSUER_ID || '' }}
+          APP_STORE_CONNECT_API_KEY_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.ios_destination != 'none' && secrets.APP_STORE_CONNECT_API_KEY_BASE64 || '' }}
+          DESTINATION: ${{ inputs.ios_destination || 'none' }}
+          GROUPS: ${{ inputs.ios_external_groups }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: bundle exec fastlane ios build destination:"$DESTINATION" groups:"$GROUPS" dry_run:"$DRY_RUN"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ios
+          path: |
+            artifacts/app.ipa
+            artifacts/app.app.dSYM.zip
+          if-no-files-found: error
+          retention-days: 14
