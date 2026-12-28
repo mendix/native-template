@@ -1,5 +1,6 @@
 import UIKit
 import MendixNative
+import React
 
 class SceneDelegate: ReactAppProvider {
 
@@ -57,6 +58,9 @@ class SceneDelegate: ReactAppProvider {
       openURL: context.url,
       options: openURLOptions(from: context)
     )
+    // React Native ignores RCTLinkingManager.application(_:open:options:) in scene-based apps,
+    // so links that arrive while the app is running must be passed on through the scene method.
+    RCTLinkingManager.scene(scene, openURLContexts: URLContexts)
   }
 
   @objc func sceneDidEnterBackground(_ scene: UIScene) {
