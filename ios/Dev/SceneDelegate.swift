@@ -1,5 +1,6 @@
 import UIKit
 import MendixNative
+import React
 
 class SceneDelegate: ReactAppProvider {
 
@@ -34,8 +35,12 @@ class SceneDelegate: ReactAppProvider {
   }
 
   override func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-    handleURLContexts(URLContexts) { [weak self] launchOptions in
-      self?.launchMendixApp(with: launchOptions)
+    // React Native ignores RCTLinkingManager.application(_:open:options:) in scene-based apps,
+    // so links that arrive while the app is running must be passed on through the scene method.
+    if ReactAppProvider.isReactAppActive() {
+      RCTLinkingManager.scene(scene, openURLContexts: URLContexts)
+    } else if let context = URLContexts.first {
+      launchMendixApp(with: ReactAppProvider.launchOptions(fromURLContext: context))
     }
   }
 
